@@ -2,18 +2,18 @@
 
 ## 选择正确的包
 
-从[正式发行页](https://github.com/Tigerest/Tigerest-Theater/releases/latest)下载，基础包已经包含 MPV 与运行库。下面以 2.9.3 的文件名示例说明；安装步骤也适用于后续同类正式包。
+从[正式发行页](https://github.com/Tigerest/Tigerest-Theater/releases/latest)下载，基础包已经包含 MPV 与运行库。下面以 2.9.5 的文件名示例说明；安装步骤也适用于后续同类正式包。
 
 | 设备 | 包名 | 最低要求 |
 | --- | --- | --- |
-| Windows 安装版 | TigerestTheater-2.9.3-x64.exe | Windows 10 1903+ 或 Windows 11，x64 |
-| Windows 便携版 | TigerestTheater-2.9.3-x64.zip | 同上 |
-| Android | TigerestTheater-2.9.3-android.apk | Android 15+，arm64-v8a / x86_64 |
-| Apple Silicon Mac | TigerestTheater-2.9.3-arm64.dmg | macOS 26+，M 系列 |
-| iPad | TigerestTheater-2.9.3-ipad.ipa | iPadOS 26+，需要自行签名 |
-| Apple TV | TigerestTheater-2.9.3-tvos.ipa | tvOS 26+，需要自行签名 |
+| Windows 安装版 | TigerestTheater-2.9.5-x64.exe | Windows 10 1903+ 或 Windows 11，x64 |
+| Windows 便携版 | TigerestTheater-2.9.5-x64.zip | 同上 |
+| Android | TigerestTheater-2.9.5-android.apk | Android 15+，arm64-v8a / x86_64 |
+| Apple Silicon Mac | TigerestTheater-2.9.5-arm64.dmg | macOS 26+，M 系列 |
+| iPad / iPhone | TigerestTheater-2.9.5-universal.ipa（2.9.3 及以前为 ipad.ipa） | iPadOS / iOS 26+，需要自行签名 |
+| Apple TV | TigerestTheater-2.9.5-tvos.ipa | tvOS 26+，需要自行签名 |
 
-Windows 安装版适合日常使用，由安装器管理程序目录；便携版适合把程序与配置放在同一个文件夹。Mac 正式附件目前仅提供 Apple Silicon 版本。Android 的系统版本和处理器架构必须同时满足要求。iPad 和 Apple TV 的 IPA 是两个不同的设备包，不能互换。
+Windows 安装版适合日常使用，由安装器管理程序目录；便携版适合把程序与配置放在同一个文件夹。Mac 正式附件目前仅提供 Apple Silicon 版本。Android 的系统版本和处理器架构必须同时满足要求。iPad / iPhone 通用包和 Apple TV 的 IPA 是两个不同的设备包，不能互换。
 
 无法访问 GitHub 时，可从固定的[夸克网盘](https://pan.quark.cn/s/88e6f7a795b4)或[百度网盘](https://pan.baidu.com/s/58azzOU4piiB3miyZqA1dig)分享文件夹下载 Windows／Android 安装包（Mac、iPad 与 Apple TV 的安装包目前只在 GitHub 发行页提供）。每个版本一个子文件夹，附件与发行页相同，请用其中的 `SHA256SUMS.txt` 校验。
 
@@ -53,12 +53,14 @@ Windows 安装版适合日常使用，由安装器管理程序目录；便携版
 
 应用内更新交给系统安装器时，需要允许“大河影院”安装应用。取消系统安装后仍可返回客户端重试。
 
-## iPad
+## iPad / iPhone
 
-1. 下载 `ipad.ipa`。它是完整的设备版应用，但**没有签名**，不能直接在“文件”里点开安装，也不是 App Store 或 TestFlight 安装包。
-2. 用自己的 Apple 身份签名后安装：已有侧载签名工具时，导入 IPA 并用自己的账号签名；也可以在 Mac 上用 Xcode 从源码构建安装，见 [iPad 安装与构建](https://github.com/Tigerest/Tigerest-Theater/blob/main/docs/apple/INSTALL.md)。
+1. 下载 `universal.ipa`（2.9.3 及以前叫 `ipad.ipa`）。它是完整的设备版应用，但**没有签名**，不能直接在“文件”里点开安装，也不是 App Store 或 TestFlight 安装包。
+2. 用自己的 Apple 身份签名后安装：已有侧载签名工具时，导入 IPA 并用自己的账号签名；也可以在 Mac 上用 Xcode 从源码构建安装，见 [iPad / iPhone 安装与构建](https://github.com/Tigerest/Tigerest-Theater/blob/main/docs/apple/INSTALL.md)。
 3. 免费账号的签名有有效期，需要按 Apple 的规则续签。
 4. 更新时重新签名并覆盖安装，保持原来的应用标识和签名身份。不要先卸载，以免丢失配置和离线媒体。
+5. 2.9.4 起应用标识改为 `top.tigerest.theater.universal`，安装包改名为 `universal.ipa`。系统会把它当成新应用：不会覆盖 2.9.3 及更早的 iPad 版，登录、服务器列表、设置和离线媒体不会迁移，需要重新登录；确认新版正常后可以手动删除旧版。
+6. 2.9.5 沿用同一个应用标识，可以覆盖 2.9.4 安装。大河专属服务器的公网连接从 2.9.5 起改用加密连接，升级后第一次连接需要重新登录一次 Emby，服务器列表、设置和离线媒体保留。
 
 IPA 不含作者的签名、设备名单或证书。应用内可以检查新版本、阅读说明和忽略本次更新，但不会自动替换安装。
 
@@ -78,8 +80,8 @@ Windows、Mac 和 Android 有新版本时，每次打开软件弹出一次更新
 
 更新窗口里可以选择：
 
-- 「从GitHub获取更新」：下载、校验后打开安装程序。
-- 「夸克网盘」「百度网盘」：在浏览器中打开网盘分享里这个版本的文件夹，登录网盘后下载，适合无法访问 GitHub 时手动下载安装包（网盘里目前只有 Windows／Android 安装包，Mac 请从 GitHub 获取）。Android 上夸克的手机网页不能直接打开子文件夹，会停在分享首页，再依次点开 `Tigerest-Theater` 和版本号文件夹；装有百度网盘应用时，百度网盘链接可能由应用接管。找不到版本文件夹时打开整个分享。
+- 「直接下载」：下载、校验后安装（见下文）。先经 GitHub 下载加速镜像 gh-proxy.com 下载，连不上或出错时依次换用 ghproxy.net 和 GitHub 原址；进度里显示当前来源。
+- 「备用下载」：展开「夸克网盘」「百度网盘」两个按钮（直接下载失败后自动展开），在浏览器中打开网盘分享里这个版本的文件夹，登录网盘后下载，适合直接下载不成功时手动下载安装包（网盘里目前只有 Windows／Android 安装包，Mac 请从 GitHub 获取）。Android 上夸克的手机网页不能直接打开子文件夹，会停在分享首页，再依次点开 `Tigerest-Theater` 和版本号文件夹；装有百度网盘应用时，百度网盘链接可能由应用接管。找不到版本文件夹时打开整个分享。
 - 「忽略本次更新」：直到下一个新版本发布前不再弹窗。
 - 「稍后」：本次运行不再弹出，下次打开软件再提示。
 
@@ -87,24 +89,24 @@ Windows、Mac 和 Android 有新版本时，每次打开软件弹出一次更新
 
 下载支持暂停和继续；退出后再次检查同一版本可以续传。网络中断会自动重连，连续多次没有新进度后才显示失败。服务器文件变化、无法续传或缓存损坏时，客户端会重新下载。
 
-下载完成后会核验大小和 SHA-256。Windows 安装版打开升级向导；便携版打开 ZIP 后仍需退出并替换程序；Mac 打开 DMG 后替换应用；Android 打开系统安装器。完成下载不等于安装完成。iPad 只提示新版本，需要按上面的方法重新签名安装；Apple TV 没有应用内更新检查。
+下载完成后会核验大小和 SHA-256，校验值只取自 GitHub 官方接口，镜像只负责传输；经镜像下载的文件校验不通过时，自动改从 GitHub 原址重新下载一次。Windows 安装版从 2.9.4 起自动安装：大河影院会自己关闭，装好后自动重新打开，不用手动关掉旧版；装在「所有用户」目录时会出现一次系统权限提示，选「是」即可（从更早版本升级时仍是升级向导）。便携版打开 ZIP 后仍需退出并替换程序；Mac 打开 DMG 后替换应用。Android 从 2.9.4 起直接交给系统安装，系统会弹出安装提示，第一次还需要允许大河影院安装应用；安装时应用会被系统关闭，装好后从桌面重新打开（Android 不允许应用在更新后自己启动）。如果正在播放，自动安装会等播放结束。完成下载不等于安装完成。iPad 只提示新版本，需要按上面的方法重新签名安装；Apple TV 没有应用内更新检查。
 
 早期 Windows 版本的内置更新若始终下载失败，请手动下载当前安装包并覆盖安装一次。暂时无法检查更新不会阻止浏览或播放。
 
 ## 核对 SHA-256
 
-发行页有两份校验清单：Windows 和 Android 的文件在 `TigerestTheater-2.9.3-SHA256SUMS.txt`，Mac、iPad 和 Apple TV 的文件在 `TigerestTheater-2.9.3-APPLE-SHA256SUMS.txt`。先找到文件名对应的摘要，再与本机结果对照。
+2.9.5 起发行页只有一份校验清单 `TigerestTheater-2.9.5-SHA256SUMS.txt`，覆盖 Windows、Android、Mac、iPhone／iPad 与 Apple TV 的全部文件（2.9.4 及以前，Mac、iPad 和 Apple TV 的文件另列在 `APPLE-SHA256SUMS.txt`）。先找到文件名对应的摘要，再与本机结果对照。
 
 Windows PowerShell 示例：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\Downloads\TigerestTheater-2.9.3-x64.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\Downloads\TigerestTheater-2.9.5-x64.exe'
 ```
 
 macOS 终端示例：
 
 ```sh
-shasum -a 256 ~/Downloads/TigerestTheater-2.9.3-arm64.dmg
+shasum -a 256 ~/Downloads/TigerestTheater-2.9.5-arm64.dmg
 ```
 
 摘要应完全相同，大小写不影响比较。如果不同，重新下载该文件；不要使用校验失败的包继续更新。
